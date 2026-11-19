@@ -23,7 +23,7 @@ public class FahrradgeschaeftModel {
 
 	public void leseAusDatei(String typ) throws IOException {
 		ReaderCreatorLim factory = new ReaderFactory();
-		ReaderProductLim reader = factory.createProduct(typ);
+		ReaderProductLim reader = factory.factoryMethod(typ);
 		String[] zeile = reader.leseAusDatei();
 		this.fahrrad = new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_"));
 		reader.schliesseDatei();

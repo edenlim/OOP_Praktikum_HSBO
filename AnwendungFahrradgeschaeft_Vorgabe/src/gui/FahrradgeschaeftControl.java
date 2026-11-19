@@ -31,7 +31,6 @@ public class FahrradgeschaeftControl {
 
 			if ("csv".equals(typ)) {
 				fahrradgeschaeftView.zeigeInformationsfensterAn("Datei aus CSV ausgelesen!");
-
 			} else {
 				fahrradgeschaeftView.zeigeInformationsfensterAn("Datei aus TXT ausgelesen!");
 			}
