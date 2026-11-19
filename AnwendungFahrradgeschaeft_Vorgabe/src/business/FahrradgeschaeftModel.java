@@ -6,6 +6,10 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import fileCreatorsLim.ReaderCreatorLim;
+import fileCreatorsLim.ReaderFactory;
+import fileCreatorsLim.ReaderProductLim;
+
 
 public class FahrradgeschaeftModel {
 	// speichert temporaer ein Objekt vom Typ Fahrrad
@@ -20,10 +24,16 @@ public class FahrradgeschaeftModel {
 	}
 
 	public void leseAusDatei(String typ) throws IOException {
-		BufferedReader ein = new BufferedReader(new FileReader("Fahrrad.csv"));
-		String[] zeile = ein.readLine().split(";");
+		ReaderCreatorLim factory = new ReaderFactory();
+		ReaderProductLim reader = factory.createProduct(typ);
+		String[] zeile = reader.leseAusDatei();
 		this.fahrrad = new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_"));
-		ein.close();
+		reader.schliesseDatei();
+		
+//		BufferedReader ein = new BufferedReader(new FileReader("Fahrrad.csv"));
+//		String[] zeile = ein.readLine().split(";");
+//		this.fahrrad = new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_"));
+//		ein.close();
 	}
 	
 	public void schreibeFahrraederInCsvDatei() throws IOException {

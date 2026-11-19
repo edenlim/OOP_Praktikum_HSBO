@@ -27,12 +27,13 @@ public class FahrradgeschaeftControl {
 
 	void leseAusDatei(String typ) {
 		try {
+			fahrradgeschaeftModel.leseAusDatei(typ);
+
 			if ("csv".equals(typ)) {
-				fahrradgeschaeftModel.leseAusDatei(typ);
-				fahrradgeschaeftView.zeigeInformationsfensterAn("Datei ausgelesen!");
+				fahrradgeschaeftView.zeigeInformationsfensterAn("Datei aus CSV ausgelesen!");
 
 			} else {
-				fahrradgeschaeftView.zeigeInformationsfensterAn("Noch nicht implementiert!");
+				fahrradgeschaeftView.zeigeInformationsfensterAn("Datei aus TXT ausgelesen!");
 			}
 		} catch (IOException exc) {
 			fahrradgeschaeftView.zeigeFehlermeldungsfensterAn("IOException beim Lesen!");
