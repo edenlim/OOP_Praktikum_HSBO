@@ -1,4 +1,4 @@
-package gui;
+package gui.guiFahrraederGeschaeft;
 
 import business.*;
 import javafx.stage.Stage;
@@ -9,16 +9,16 @@ public class FahrradgeschaeftControl {
 	private FahrradgeschaeftView fahrradgeschaeftView;
 
 	public FahrradgeschaeftControl(Stage primaryStage) {
-		this.fahrradgeschaeftModel = new FahrradgeschaeftModel();
+		this.fahrradgeschaeftModel = FahrradgeschaeftModel.getInstance();
 		this.fahrradgeschaeftView = new FahrradgeschaeftView(this, this.fahrradgeschaeftModel, primaryStage);
 	}
 
 	void nehmeFahrradAuf() {
 		try {
 			fahrradgeschaeftModel.setFahrrad(new Fahrrad(fahrradgeschaeftView.txtName.getText(),
-					fahrradgeschaeftView.txtRahmennummer.getText(), fahrradgeschaeftView.txtFahrradtyp.getText(),
-					fahrradgeschaeftView.txtDamenHerrenKinder.getText().charAt(0),
-					fahrradgeschaeftView.txtGroessen.getText().split(";")));
+				fahrradgeschaeftView.txtRahmennummer.getText(), fahrradgeschaeftView.txtFahrradtyp.getText(),
+				fahrradgeschaeftView.txtDamenHerrenKinder.getText().charAt(0),
+				fahrradgeschaeftView.txtGroessen.getText().split(";")));
 			fahrradgeschaeftView.zeigeInformationsfensterAn("Das Fahrrad wurde aufgenommen!");
 		} catch (Exception exc) {
 			fahrradgeschaeftView.zeigeFehlermeldungsfensterAn(exc.getMessage());

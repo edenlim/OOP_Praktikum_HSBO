@@ -1,4 +1,6 @@
-package gui;
+package gui.guiFahrraederGeschaeft;
+
+import observe.Observer;
 
 import business.FahrradgeschaeftModel;
 
@@ -11,29 +13,29 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import ownUtil.*;
 
-public class FahrradgeschaeftView {
+public class FahrradgeschaeftView implements Observer {
 	private FahrradgeschaeftModel fahrradgeschaeftModel;
 	private FahrradgeschaeftControl fahrradgeschaeftControl;
 	
 	 //---Anfang Attribute der grafischen Oberflaeche---
-    private Pane pane     					= new  Pane();
+	TextField txtName 	 				= new TextField();
+    TextField txtRahmennummer			= new TextField();
+    TextField txtFahrradtyp				= new TextField();
+    TextField txtDamenHerrenKinder		= new TextField();
+    TextField txtGroessen	 			= new TextField();
+    private Pane pane     				= new  Pane();
     private Label lblEingabe    	 		= new Label("Eingabe");
     private Label lblAnzeige   	 	    	= new Label("Anzeige");
-    private Label lblName 					= new Label("Name:");
+    private Label lblName 				= new Label("Name:");
     private Label lblRahmennummer   		= new Label("Rahmennummer:");
-    private Label lblFahrradtyp  	 		= new Label("Fahrradtyp:");
-    private Label lblDamenHerrenKinder   	= new Label("Damen/Herren/Kinder:");
-    private Label lblGroessen  				= new Label("Groessen:");
-    TextField txtName 	 			= new TextField();
-    TextField txtRahmennummer		= new TextField();
-    TextField txtFahrradtyp			= new TextField();
-    TextField txtDamenHerrenKinder	= new TextField();
-    TextField txtGroessen	 		= new TextField();
-    private TextArea txtAnzeige  			= new TextArea();
-    private Button btnEingabe 		 		= new Button("Eingabe");
-    private Button btnAnzeige 		 		= new Button("Anzeige");
+    private Label lblFahrradtyp  	 	= new Label("Fahrradtyp:");
+    private Label lblDamenHerrenKinder   = new Label("Damen/Herren/Kinder:");
+    private Label lblGroessen  			= new Label("Groessen:");
+    private TextArea txtAnzeige  		= new TextArea();
+    private Button btnEingabe 		 	= new Button("Eingabe");
+    private Button btnAnzeige 		 	= new Button("Anzeige");
     private MenuBar mnbrMenuLeiste  		= new MenuBar();
-    private Menu mnDatei             		= new Menu("Datei");
+    private Menu mnDatei             	= new Menu("Datei");
     private MenuItem mnItmCsvImport 		= new MenuItem("csv-Import");
     private MenuItem mnItmTxtImport 		= new MenuItem("txt-Import");
     private MenuItem mnItmCsvExport 		= new MenuItem("csv-Export");    
@@ -44,54 +46,55 @@ public class FahrradgeschaeftView {
 		this.fahrradgeschaeftModel = fahrradgeschaeftModel;
 		
 		Scene scene = new Scene(this.pane, 700, 340);
-    	primaryStage.setScene(scene);
-    	primaryStage.setTitle("Verwaltung eines Fahrradgeschaefts");
-    	primaryStage.show();
-    	this.initKomponenten();
+	    	primaryStage.setScene(scene);
+	    	primaryStage.setTitle("Verwaltung eines Fahrradgeschaefts");
+	    	primaryStage.show();
+	    	this.initKomponenten();
 		this.initListener();
+		fahrradgeschaeftModel.addObserver(this);
 	}
 	
 	private void initKomponenten(){
        	// Labels
-    	lblEingabe.setLayoutX(20);
-    	lblEingabe.setLayoutY(40);
-    	Font font = new Font("Arial", 24); 
-    	lblEingabe.setFont(font);
-    	lblEingabe.setStyle("-fx-font-weight: bold;"); 
-    	lblAnzeige.setLayoutX(400);
-    	lblAnzeige.setLayoutY(40);
+	    	lblEingabe.setLayoutX(20);
+	    	lblEingabe.setLayoutY(40);
+	    	Font font = new Font("Arial", 24); 
+	    	lblEingabe.setFont(font);
+	    	lblEingabe.setStyle("-fx-font-weight: bold;"); 
+	    	lblAnzeige.setLayoutX(400);
+	    	lblAnzeige.setLayoutY(40);
       	lblAnzeige.setFont(font);
        	lblAnzeige.setStyle("-fx-font-weight: bold;"); 
        	lblName.setLayoutX(20);
-    	lblName.setLayoutY(90);
-    	lblRahmennummer.setLayoutX(20);
-    	lblRahmennummer.setLayoutY(130);
-    	lblFahrradtyp.setLayoutX(20);
-    	lblFahrradtyp.setLayoutY(170);
-    	lblDamenHerrenKinder.setLayoutX(20);
-    	lblDamenHerrenKinder.setLayoutY(210);
-    	lblGroessen.setLayoutX(20);
-    	lblGroessen.setLayoutY(250);    	
+	    	lblName.setLayoutY(90);
+	    	lblRahmennummer.setLayoutX(20);
+	    	lblRahmennummer.setLayoutY(130);
+	    	lblFahrradtyp.setLayoutX(20);
+	    	lblFahrradtyp.setLayoutY(170);
+	    	lblDamenHerrenKinder.setLayoutX(20);
+	    	lblDamenHerrenKinder.setLayoutY(210);
+	    	lblGroessen.setLayoutX(20);
+	    	lblGroessen.setLayoutY(250);    	
        	pane.getChildren().addAll(lblEingabe, lblAnzeige, 
        		lblName, lblRahmennummer, lblFahrradtyp,
        		lblDamenHerrenKinder, lblGroessen);
     
-    	// Textfelder
+       	// Textfelder
      	txtName.setLayoutX(180);
-    	txtName.setLayoutY(90);
-    	txtName.setPrefWidth(200);
-    	txtRahmennummer.setLayoutX(180);
-    	txtRahmennummer.setLayoutY(130);
-    	txtRahmennummer.setPrefWidth(200);
-    	txtFahrradtyp.setLayoutX(180);
-    	txtFahrradtyp.setLayoutY(170);
-    	txtFahrradtyp.setPrefWidth(200);
+	    	txtName.setLayoutY(90);
+	    	txtName.setPrefWidth(200);
+	    	txtRahmennummer.setLayoutX(180);
+	    	txtRahmennummer.setLayoutY(130);
+	    	txtRahmennummer.setPrefWidth(200);
+	    	txtFahrradtyp.setLayoutX(180);
+	    	txtFahrradtyp.setLayoutY(170);
+	    	txtFahrradtyp.setPrefWidth(200);
       	txtDamenHerrenKinder.setLayoutX(180);
-    	txtDamenHerrenKinder.setLayoutY(210);
-    	txtDamenHerrenKinder.setPrefWidth(200);
-    	txtGroessen.setLayoutX(180);
-    	txtGroessen.setLayoutY(250);
-    	txtGroessen.setPrefWidth(200);
+	    	txtDamenHerrenKinder.setLayoutY(210);
+	    	txtDamenHerrenKinder.setPrefWidth(200);
+	    	txtGroessen.setLayoutX(180);
+	    	txtGroessen.setLayoutY(250);
+	    	txtGroessen.setPrefWidth(200);
       	pane.getChildren().addAll( 
      		txtName, txtRahmennummer, txtFahrradtyp,
      		txtDamenHerrenKinder, txtGroessen);
@@ -99,9 +102,9 @@ public class FahrradgeschaeftView {
         // Textbereich	
         txtAnzeige.setEditable(false);
      	txtAnzeige.setLayoutX(400);
-    	txtAnzeige.setLayoutY(90);
+     	txtAnzeige.setLayoutY(90);
      	txtAnzeige.setPrefWidth(270);
-    	txtAnzeige.setPrefHeight(185);
+     	txtAnzeige.setPrefHeight(185);
        	pane.getChildren().add(txtAnzeige); 
        	
         // Buttons
@@ -154,24 +157,28 @@ public class FahrradgeschaeftView {
     }
 	
 	void zeigeFahrraederAn(){
-    	if(fahrradgeschaeftModel.getFahrrad() != null){
-    		txtAnzeige.setText(
-				fahrradgeschaeftModel.getFahrrad().gibFahrradZurueck(' '));
-    	}
-    	else{
-    		zeigeInformationsfensterAn("Bisher wurde kein Fahrrad aufgenommen!");
-    	}
+	    	if(fahrradgeschaeftModel.getFahrrad() != null){
+	    		txtAnzeige.setText(fahrradgeschaeftModel.getFahrrad().gibFahrradZurueck(' '));
+	    	}
+	    	else{
+	    		zeigeInformationsfensterAn("Bisher wurde kein Fahrrad aufgenommen!");
+	    	}
     }
 	
 	void zeigeInformationsfensterAn(String meldung){
-    	new MeldungsfensterAnzeiger(AlertType.INFORMATION,
-    		"Information", meldung).zeigeMeldungsfensterAn();
+    		new MeldungsfensterAnzeiger(AlertType.INFORMATION, "Information", meldung).zeigeMeldungsfensterAn();
     }	
     
     void zeigeFehlermeldungsfensterAn(String meldung){
-       	new MeldungsfensterAnzeiger(AlertType.ERROR,
-        	"Fehler", meldung).zeigeMeldungsfensterAn();
+       	new MeldungsfensterAnzeiger(AlertType.ERROR, "Fehler", meldung).zeigeMeldungsfensterAn();
     }
-	
+
+	@Override
+	public void update() {
+		// TODO Auto-generated method stub
+		zeigeFahrraederAn();
+	}
+
+
 	
 }
