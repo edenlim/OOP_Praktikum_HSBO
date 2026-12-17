@@ -14,11 +14,13 @@ public class TxtReader extends ReaderProductLim {
 	@Override
 	public String[] leseAusDatei() throws IOException {
 		String[] ergebnisZeile = new String[5];
-		String zeile = ein.readLine();
 		int i = 0;
 		while(i < ergebnisZeile.length) {
+			String zeile = ein.readLine();
+			if (zeile == null) {
+				return null;
+			}
 			ergebnisZeile[i] = zeile;
-			zeile = ein.readLine();
 			i++;
 		}
 		return ergebnisZeile;

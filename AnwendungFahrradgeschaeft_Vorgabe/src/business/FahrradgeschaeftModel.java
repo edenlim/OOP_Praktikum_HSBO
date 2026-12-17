@@ -13,12 +13,13 @@ import observe.Observer;
 
 public class FahrradgeschaeftModel implements Observable {
 	// speichert temporaer ein Objekt vom Typ Fahrrad
-	private Fahrrad fahrrad;
+	private ArrayList<Fahrrad> fahrraeder = new ArrayList<>();
 	private static FahrradgeschaeftModel instance;
 	private ArrayList<Observer> observers = new ArrayList<>();
-	
-	private FahrradgeschaeftModel() {}
-	
+
+	private FahrradgeschaeftModel() {
+	}
+
 	public static FahrradgeschaeftModel getInstance() {
 		if (instance == null) {
 			instance = new FahrradgeschaeftModel();
@@ -26,12 +27,12 @@ public class FahrradgeschaeftModel implements Observable {
 		return instance;
 	}
 
-	public Fahrrad getFahrrad() {
-		return fahrrad;
+	public ArrayList<Fahrrad> getFahrraeder() {
+		return fahrraeder;
 	}
 
-	public void setFahrrad(Fahrrad fahrrad) {
-		this.fahrrad = fahrrad;
+	public void addFahrrad(Fahrrad fahrrad) {
+		this.fahrraeder.add(fahrrad);
 		notifyObservers();
 	}
 
@@ -39,18 +40,21 @@ public class FahrradgeschaeftModel implements Observable {
 		ReaderCreatorLim factory = new ReaderFactory();
 		ReaderProductLim reader = factory.factoryMethod(typ);
 		String[] zeile = reader.leseAusDatei();
-		setFahrrad(new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_")));
+		while(zeile != null) {
+			addFahrrad(new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_")));
+			zeile = reader.leseAusDatei();
+		}
 		reader.schliesseDatei();
-		
-//		BufferedReader ein = new BufferedReader(new FileReader("Fahrrad.csv"));
-//		String[] zeile = ein.readLine().split(";");
-//		this.fahrrad = new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_"));
-//		ein.close();
 	}
-	
+
 	public void schreibeFahrraederInCsvDatei() throws IOException {
+		if(fahrraeder.isEmpty()) {
+			return;
+		}
 		BufferedWriter aus = new BufferedWriter(new FileWriter("FahrraederAusgabe.csv", true));
-		aus.write(fahrrad.gibFahrradZurueck(';'));
+		for(Fahrrad fahrrad : fahrraeder) {
+			aus.write(fahrrad.gibFahrradZurueck(';'));
+		}
 		aus.close();
 	}
 
@@ -69,7 +73,7 @@ public class FahrradgeschaeftModel implements Observable {
 	@Override
 	public void notifyObservers() {
 		// TODO Auto-generated method stub
-		for(Observer obs : observers) {
+		for (Observer obs : observers) {
 			obs.update();
 		}
 	}

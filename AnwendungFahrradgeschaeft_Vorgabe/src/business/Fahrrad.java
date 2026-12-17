@@ -10,6 +10,9 @@ public class Fahrrad {
     
     public Fahrrad(String name, String rahmennummer, String fahrradtyp,
        	char damenHerrenKinder, String[] groessen){
+    	if(groessen == null) {
+    		throw new IllegalArgumentException("Cannot be null");
+    	}
     	this.name = name;
       	this.rahmennummer = rahmennummer;
        	this.fahrradtyp = fahrradtyp;

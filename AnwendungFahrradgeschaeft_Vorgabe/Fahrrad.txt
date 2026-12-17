@@ -3,3 +3,8 @@ a1BC23
 Mountain Bike
 m
 M_L
+Cube
+CT2026
+Laufrad
+w
+XS_S

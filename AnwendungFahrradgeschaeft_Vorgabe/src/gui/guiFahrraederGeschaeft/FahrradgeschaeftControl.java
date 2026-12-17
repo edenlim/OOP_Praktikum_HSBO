@@ -15,7 +15,7 @@ public class FahrradgeschaeftControl {
 
 	void nehmeFahrradAuf() {
 		try {
-			fahrradgeschaeftModel.setFahrrad(new Fahrrad(fahrradgeschaeftView.txtName.getText(),
+			fahrradgeschaeftModel.addFahrrad(new Fahrrad(fahrradgeschaeftView.txtName.getText(),
 				fahrradgeschaeftView.txtRahmennummer.getText(), fahrradgeschaeftView.txtFahrradtyp.getText(),
 				fahrradgeschaeftView.txtDamenHerrenKinder.getText().charAt(0),
 				fahrradgeschaeftView.txtGroessen.getText().split(";")));
