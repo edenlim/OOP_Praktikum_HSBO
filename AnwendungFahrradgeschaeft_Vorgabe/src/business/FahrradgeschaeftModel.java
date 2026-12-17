@@ -57,6 +57,30 @@ public class FahrradgeschaeftModel implements Observable {
 		}
 		aus.close();
 	}
+	
+	public void schreibeFahrraederInTxtDatei() throws IOException {
+		if(fahrraeder.isEmpty()) {
+			return;
+		}
+		BufferedWriter aus = new BufferedWriter(new FileWriter("FahrraederAusgabe.txt", true));
+		for(Fahrrad fahrrad : fahrraeder) {
+			aus.write(fahrrad.getName());
+			aus.newLine();
+			
+			aus.write(fahrrad.getRahmennummer());
+			aus.newLine();
+			
+			aus.write(fahrrad.getFahrradtyp());
+			aus.newLine();
+			
+			aus.write(fahrrad.getDamenHerrenKinder());
+			aus.newLine();
+			
+			aus.write(fahrrad.getGroessenAlsString('_'));
+			aus.newLine();
+		}
+		aus.close();
+	}
 
 	@Override
 	public void addObserver(Observer obs) {

@@ -39,6 +39,7 @@ public class FahrradgeschaeftView implements Observer {
 	private MenuItem mnItmCsvImport = new MenuItem("csv-Import");
 	private MenuItem mnItmTxtImport = new MenuItem("txt-Import");
 	private MenuItem mnItmCsvExport = new MenuItem("csv-Export");
+	private MenuItem mnItmTxtExport = new MenuItem("txt-Export");
 	// -------Ende Attribute der grafischen Oberflaeche-------
 
 	public FahrradgeschaeftView(FahrradgeschaeftControl fahrradgeschaeftControl,
@@ -118,6 +119,7 @@ public class FahrradgeschaeftView implements Observer {
 		this.mnDatei.getItems().add(mnItmTxtImport);
 		this.mnDatei.getItems().add(new SeparatorMenuItem());
 		this.mnDatei.getItems().add(mnItmCsvExport);
+		this.mnDatei.getItems().add(mnItmTxtExport);
 		pane.getChildren().add(mnbrMenuLeiste);
 	}
 
@@ -127,6 +129,7 @@ public class FahrradgeschaeftView implements Observer {
 		mnItmCsvImport.setOnAction(e -> fahrradgeschaeftControl.leseAusDatei("csv"));
 		mnItmTxtImport.setOnAction(e -> fahrradgeschaeftControl.leseAusDatei("txt"));
 		mnItmCsvExport.setOnAction(e -> fahrradgeschaeftControl.schreibeFahrraederInCsvDatei());
+		mnItmTxtExport.setOnAction(e -> fahrradgeschaeftControl.schreibeFahrraederInTxtDatei());
 	}
 
 	void zeigeFahrraederAn() {

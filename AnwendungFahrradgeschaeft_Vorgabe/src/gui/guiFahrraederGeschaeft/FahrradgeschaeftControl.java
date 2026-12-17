@@ -44,7 +44,18 @@ public class FahrradgeschaeftControl {
 	void schreibeFahrraederInCsvDatei() {
 		try {
 			fahrradgeschaeftModel.schreibeFahrraederInCsvDatei();
-			fahrradgeschaeftView.zeigeInformationsfensterAn("Die Fahrraeder wurden gespeichert!");
+			fahrradgeschaeftView.zeigeInformationsfensterAn("Die Fahrraeder wurden in CSV gespeichert!");
+		} catch (IOException exc) {
+			fahrradgeschaeftView.zeigeFehlermeldungsfensterAn("IOException beim Speichern!");
+		} catch (Exception exc) {
+			fahrradgeschaeftView.zeigeFehlermeldungsfensterAn("Unbekannter Fehler beim Speichern!");
+		}
+	}
+	
+	void schreibeFahrraederInTxtDatei() {
+		try {
+			fahrradgeschaeftModel.schreibeFahrraederInTxtDatei();
+			fahrradgeschaeftView.zeigeInformationsfensterAn("Die Fahrraeder wurden in TXT gespeichert!");
 		} catch (IOException exc) {
 			fahrradgeschaeftView.zeigeFehlermeldungsfensterAn("IOException beim Speichern!");
 		} catch (Exception exc) {
